@@ -1,0 +1,19 @@
+# Python virtual environments
+venv/
+env/
+ENV/
+.env/
+.venv/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Other common ignores
+*.log
+*.sqlite3
+.DS_Store
+.env
+.idea/
+.vscode/

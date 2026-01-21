@@ -1,0 +1,57 @@
+{% extends 'manuscript_ocr/base.html' %}
+
+{% block content %}
+<div style="text-align: center; padding: 50px 20px;">
+    <h2 style="color: #4f46e5; margin-bottom: 30px; font-size: 2.5rem;">Welcome to Ethiopic OCR</h2>
+    
+    <div style="max-width: 800px; margin: 0 auto;">
+        <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 40px; color: #475569;">
+            This system uses advanced AI to convert Ethiopic manuscript images into editable digital text. 
+            Upload your manuscript images, let our AI extract the text, edit any mistakes, and download 
+            in multiple formats.
+        </p>
+        
+        <div style="display: flex; justify-content: center; gap: 30px; margin: 50px 0; flex-wrap: wrap;">
+            <div style="background: #f8fafc; padding: 30px; border-radius: 15px; width: 250px; text-align: center;">
+                <div style="font-size: 3rem; margin-bottom: 20px;">📤</div>
+                <h3 style="color: #4f46e5; margin-bottom: 15px;">1. Upload</h3>
+                <p>Upload images of Ethiopic manuscripts</p>
+            </div>
+            
+            <div style="background: #f8fafc; padding: 30px; border-radius: 15px; width: 250px; text-align: center;">
+                <div style="font-size: 3rem; margin-bottom: 20px;">🤖</div>
+                <h3 style="color: #4f46e5; margin-bottom: 15px;">2. OCR Processing</h3>
+                <p>AI extracts text using trained model</p>
+            </div>
+            
+            <div style="background: #f8fafc; padding: 30px; border-radius: 15px; width: 250px; text-align: center;">
+                <div style="font-size: 3rem; margin-bottom: 20px;">✏️</div>
+                <h3 style="color: #4f46e5; margin-bottom: 15px;">3. Edit & Save</h3>
+                <p>Edit text and save as PDF/TXT/Word</p>
+            </div>
+        </div>
+        
+        <a href="{% url 'upload_manuscript' %}" class="btn" style="font-size: 1.3rem; padding: 18px 40px;">
+            🚀 Get Started - Upload Manuscript
+        </a>
+        
+        {% if manuscripts %}
+        <div style="margin-top: 60px; text-align: left;">
+            <h3 style="color: #4f46e5; margin-bottom: 20px;">📚 Your Recent Manuscripts</h3>
+            <div style="background: #f8fafc; padding: 25px; border-radius: 12px;">
+                {% for manuscript in manuscripts %}
+                <div style="padding: 15px; border-bottom: 1px solid #e2e8f0;">
+                    <a href="{% url 'edit_manuscript' manuscript.id %}" style="color: #4f46e5; text-decoration: none; font-weight: 600; font-size: 1.1rem;">
+                        {{ manuscript.title }}
+                    </a>
+                    <span style="float: right; color: #64748b; font-size: 0.9rem;">
+                        {{ manuscript.created_at|date:"M d, Y" }}
+                    </span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

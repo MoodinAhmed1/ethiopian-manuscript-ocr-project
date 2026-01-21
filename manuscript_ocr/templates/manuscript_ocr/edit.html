@@ -1,0 +1,56 @@
+{% extends 'manuscript_ocr/base.html' %}
+
+{% block content %}
+<div style="max-width: 1200px; margin: 0 auto;">
+    <h2 style="color: #4f46e5; margin-bottom: 10px;">✏️ Edit: {{ manuscript.title }}</h2>
+    <p style="color: #64748b; margin-bottom: 30px;">Uploaded: {{ manuscript.created_at|date:"F j, Y, g:i a" }}</p>
+    
+    <div style="display: flex; gap: 40px; flex-wrap: wrap;">
+        <div style="flex: 1; min-width: 300px;">
+            <h3 style="color: #4f46e5; margin-bottom: 15px;">📷 Original Image</h3>
+            {% if manuscript.image %}
+                <img src="{{ manuscript.image.url }}" class="preview-img" alt="Manuscript">
+            {% else %}
+                <div style="background: #f8fafc; padding: 40px; text-align: center; border-radius: 12px; color: #64748b;">
+                    No image available
+                </div>
+            {% endif %}
+        </div>
+        
+        <div style="flex: 2; min-width: 300px;">
+            <form method="POST">
+                {% csrf_token %}
+                
+                <h3 style="color: #4f46e5; margin-bottom: 15px;">📝 Extracted Text (Edit Below):</h3>
+                <textarea name="edited_text" placeholder="AI extracted text will appear here...">{{ manuscript.edited_text }}</textarea>
+                
+                <div class="actions">
+                    <button type="submit" name="save_pdf" class="btn btn-danger">
+                        📄 Save as PDF
+                    </button>
+                    
+                    <button type="submit" name="save_txt" class="btn btn-success">
+                        📝 Save as Text File
+                    </button>
+                    
+                    <button type="submit" name="save_word" class="btn btn-info">
+                        📘 Save as Word Document
+                    </button>
+                </div>
+                
+                <p style="margin-top: 20px;">
+                    <a href="{% url 'upload_manuscript' %}" style="color: #4f46e5; text-decoration: none; font-weight: 600;">
+                        ← Upload Another Manuscript
+                    </a>
+                </p>
+            </form>
+            
+            {% if manuscript.extracted_text != manuscript.edited_text %}
+            <div class="message success" style="margin-top: 30px;">
+                ✅ Text has been edited (original OCR text was modified)
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
